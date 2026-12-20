@@ -1,8 +1,12 @@
-FROM php:7.3.3-fpm
+# PHP 7.3.33 is the last 7.3 release (end of life since 2021-12). Its images
+# are Debian 11 (bullseye), which has moved to archive.debian.org.
+FROM php:7.3.33-fpm
 
 ENV DEBIAN_FRONTEND noninteractive
 
+RUN sed -i -e 's|deb.debian.org|archive.debian.org|g' -e 's|security.debian.org|archive.debian.org|g' /etc/apt/sources.list
 RUN apt-get update
+RUN apt-get -y upgrade
 RUN apt-get -y --no-install-recommends install apt-utils
 RUN apt-get -y --no-install-recommends install g++
 RUN apt-get -y --no-install-recommends install imagemagick
@@ -31,7 +35,7 @@ RUN apt-get -y --no-install-recommends install libzip-dev
 
 RUN docker-php-ext-configure imap --with-kerberos --with-imap-ssl
 RUN docker-php-ext-install imap
-RUN pecl install imagick
+RUN pecl install imagick-3.7.0
 RUN docker-php-ext-install exif
 RUN docker-php-ext-install pdo
 RUN docker-php-ext-install curl
@@ -48,8 +52,9 @@ RUN docker-php-ext-configure gd --with-freetype-dir=/usr/include --with-jpeg-dir
 RUN docker-php-ext-install gd
 RUN docker-php-ext-install xml xmlrpc xsl xmlwriter zip  xmlrpc soap bcmath
 
-RUN pecl -d preferred_state=beta install xdebug
-RUN docker-php-ext-enable xdebug
+# xdebug 3.1 is the last series that supports PHP 7.3
+RUN pecl install xdebug-3.1.6
+RUN docker-php-ext-enable xdebug imagick
 
 
 RUN php -r "copy('https://getcomposer.org/installer', 'composer-setup.php');"

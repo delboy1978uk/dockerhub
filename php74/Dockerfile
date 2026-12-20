@@ -1,4 +1,5 @@
-FROM php:7.4-fpm
+# PHP 7.4.33 is the last 7.4 release (end of life since 2022-11).
+FROM php:7.4.33-fpm
 
 ENV DEBIAN_FRONTEND noninteractive
 

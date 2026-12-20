@@ -1,7 +1,7 @@
 # PHP 7.4.33 is the last 7.4 release (end of life since 2022-11).
 FROM php:7.4.33-fpm
 
-ENV DEBIAN_FRONTEND noninteractive
+ENV DEBIAN_FRONTEND=noninteractive
 
 # PHP 7.4 images are Debian 11 (bullseye), which has moved to archive.debian.org
 RUN sed -i -e 's|deb.debian.org|archive.debian.org|g' /etc/apt/sources.list

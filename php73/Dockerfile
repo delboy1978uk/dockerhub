@@ -2,7 +2,7 @@
 # are Debian 11 (bullseye), which has moved to archive.debian.org.
 FROM php:7.3.33-fpm
 
-ENV DEBIAN_FRONTEND noninteractive
+ENV DEBIAN_FRONTEND=noninteractive
 
 RUN sed -i -e 's|deb.debian.org|archive.debian.org|g' -e 's|security.debian.org|archive.debian.org|g' /etc/apt/sources.list
 RUN apt-get update
